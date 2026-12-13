@@ -1,0 +1,36 @@
+/* Free Google Fonts (SIL OFL 1.1), self-hosted: Anton, Instrument Serif, JetBrains Mono */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400 700;
+  src: url('/fonts/Anton-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 200 400;
+  src: url('/fonts/InstrumentSerif-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 200 400;
+  src: url('/fonts/InstrumentSerif-Italic.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/fonts/JetBrainsMono-Bold.woff2') format('woff2');
+  font-display: swap;
+}

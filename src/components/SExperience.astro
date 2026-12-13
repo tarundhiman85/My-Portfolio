@@ -1,0 +1,251 @@
+---
+// Experience — verified against Tarun's resume (13 Dec 2026) and Naukri profile.
+const jobs = [
+  {
+    when: 'Aug 2024 — Present',
+    role: 'Software Development Engineer II',
+    where: 'Byteridge Software · contracted to Deltek',
+    points: [
+      'Java / Spring Boot services on a multi-tenant enterprise platform handling <b>1M+ requests/month at 99.99% uptime</b>.',
+      'Introduced Redis caching in backend request paths — <b>40% lower average API latency</b>.',
+      'Integrated Keycloak with Java microservices to automate tenant onboarding — <b>90% less manual setup time</b>.',
+      'Reworked tenant activation into asynchronous, identity-last provisioning; built <b>Kafka audit pipelines</b> for access and role changes.',
+      'Added distributed tracing and alerting with OpenTelemetry, Prometheus and Grafana — <b>MTTR down 50%, MTTD under 5 minutes</b>.',
+      'Built PostgreSQL / pgvector RAG retrieval with query-time RBAC — <b>45% less manual processing</b>; async MCP tool integrations with token quotas and circuit breakers.',
+    ],
+  },
+  {
+    when: 'Jun 2022 — Aug 2024',
+    role: 'Software Development Engineer I',
+    where: 'Byteridge Software',
+    points: [
+      'Java / Spring Boot REST APIs integrating Plaid and Sila for payments and KYC — onboarding for <b>10,000+ users</b>.',
+      'Multi-threaded Kafka producers and consumers for async batch workloads — <b>3x throughput</b>.',
+      'Automated operational workflows with AWS Lambda and CloudWatch; maintained Docker CI/CD with GitHub Actions, Maven and Gradle.',
+    ],
+  },
+]
+---
+
+<section id="experience" class="s-exp" data-intersect>
+  <div class="s__inner">
+    <h2 class="s__title">Experience</h2>
+
+    <ol class="s__jobs">
+      {
+        jobs.map((job, i) => (
+          <li class="s__job js-exp-job">
+            <div class="s__job__side">
+              <span class="s__job__no">{String(i + 1).padStart(2, '0')}</span>
+              <span class="s__job__when">{job.when}</span>
+            </div>
+            <div class="s__job__main">
+              <h3 class="s__job__role">{job.role}</h3>
+              <p class="s__job__where">{job.where}</p>
+              <ul class="s__job__points">
+                {job.points.map((p) => (
+                  <li set:html={p} />
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="s__foot">
+      B.Tech Computer Science · UIET Kurukshetra · 8.63 CGPA · 2019 — 2022
+    </p>
+  </div>
+</section>
+
+<script>
+  const jobs = document.querySelectorAll('.js-exp-job')
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-revealed')
+            io.unobserve(e.target)
+          }
+        })
+      },
+      { threshold: 0.15 }
+    )
+    jobs.forEach((j) => io.observe(j))
+  } else {
+    jobs.forEach((j) => j.classList.add('is-revealed'))
+  }
+</script>
+
+<style lang="scss">
+  .s-exp {
+    --width: 62rem;
+
+    position: relative;
+    z-index: 3;
+
+    padding: 10rem 0;
+
+    background: color(primary);
+    color: color(secondary);
+
+    @include mq(tablet-sm) {
+      --width: 88vw;
+
+      padding: 6rem 0;
+    }
+
+    .s__inner {
+      margin: 0 auto;
+      width: var(--width);
+
+      border: 1px solid color(secondary);
+    }
+
+    .s__title {
+      margin: 0;
+      padding: 0 0 2px;
+
+      background: color(secondary);
+
+      color: color(primary);
+      font: 700 12px / 24px font-family(fraktion);
+      letter-spacing: 0.1em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .s__jobs {
+      margin: 0;
+      padding: 0;
+
+      list-style: none;
+    }
+
+    .s__job {
+      display: grid;
+      grid-template-columns: 13rem 1fr;
+      gap: 2rem;
+      padding: 2.5rem 2rem;
+
+      border-top: 1px solid color(secondary);
+
+      opacity: 0;
+      transform: translate3d(0, 2rem, 0);
+      transition:
+        opacity 0.9s ease(out-quint),
+        transform 0.9s ease(out-quint);
+
+      &:first-child {
+        border-top: 0;
+      }
+
+      &.is-revealed {
+        opacity: 1;
+        transform: none;
+      }
+
+      @include mq(tablet-sm) {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.75rem 1.25rem;
+      }
+
+      &__side {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      &__no {
+        font: 400 4.5rem / 0.85 font-family(bigger);
+
+        @include mq(tablet-sm) {
+          font-size: 2.75rem;
+        }
+      }
+
+      &__when {
+        font: 700 0.75rem / 1.3 font-family(fraktion);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      &__role {
+        margin: 0;
+
+        font: 400 2.75rem / 0.95 font-family(bigger);
+        text-transform: uppercase;
+
+        @include mq(tablet-sm) {
+          font-size: 1.9rem;
+        }
+      }
+
+      &__where {
+        margin: 0.6rem 0 1.4rem;
+
+        font: 200 1.5rem / 1.2 font-family(editorial);
+        font-style: italic;
+
+        @include mq(tablet-sm) {
+          font-size: 1.15rem;
+        }
+      }
+
+      &__points {
+        margin: 0;
+        padding: 0;
+
+        list-style: none;
+
+        li {
+          position: relative;
+          margin: 0 0 0.7rem;
+          padding: 0 0 0 1.4rem;
+
+          font: 400 1.1rem / 1.35 font-family(editorial);
+
+          &:before {
+            position: absolute;
+            top: 0.55em;
+            left: 0;
+
+            width: 0.55rem;
+            height: 0.55rem;
+
+            background: color(secondary);
+            clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+
+            content: '';
+          }
+
+          b {
+            font-weight: 400;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.18em;
+          }
+
+          @include mq(tablet-sm) {
+            font-size: 1rem;
+          }
+        }
+      }
+    }
+
+    .s__foot {
+      margin: 0;
+      padding: 0.9rem 1rem;
+
+      border-top: 1px solid color(secondary);
+
+      font: 700 0.75rem / 1.3 font-family(fraktion);
+      letter-spacing: 0.1em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+/**
+ * Colors variables — Emerald Green is the default palette
+ */
+@use 'sass:map';
+
+$theme-colors: (
+  default: (
+    primary: #00c875,
+    secondary: #021810,
+    shadow: #004d2e,
+    white: #ecfdf5,
+  ),
+
+  contrasted: (
+    primary: #ecfdf5,
+    secondary: #021810,
+    shadow: #2d4a3d,
+    white: #ecfdf5,
+  ),
+);
